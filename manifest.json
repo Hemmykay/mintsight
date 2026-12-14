@@ -1,0 +1,153 @@
+{
+  "manifest_version": 3,
+  "name": "Mintsight",
+  "version": "0.1.0",
+  "description": "See which Solana token came first, who launched it and where, right from posts on X. Data by CoinGecko API.",
+  "homepage_url": "https://mintsight.fun",
+  "minimum_chrome_version": "120",
+  "permissions": [
+    "storage",
+    "sidePanel",
+    "offscreen",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "https://pro-api.coingecko.com/*",
+    "https://api.coingecko.com/*",
+    "https://api.mainnet-beta.solana.com/*",
+    "https://api.jup.ag/*",
+    "https://api.rugcheck.xyz/*",
+    "https://coin-images.coingecko.com/*",
+    "https://assets.geckoterminal.com/*",
+    "https://arweave.net/*",
+    "https://*.arweave.net/*",
+    "https://ipfs.io/*",
+    "https://*.mypinata.cloud/*",
+    "https://gateway.pinata.cloud/*",
+    "https://nftstorage.link/*",
+    "https://*.nftstorage.link/*",
+    "https://*.w3s.link/*",
+    "https://gateway.irys.xyz/*",
+    "https://*.amazonaws.com/*",
+    "https://raw.githubusercontent.com/*",
+    "https://*.googleapis.com/*",
+    "https://ipfs.filebase.io/*",
+    "https://abs.twimg.com/*",
+    "https://api.mintsight.fun/*",
+    "https://stonkfun.xyz/*",
+    "https://mintsight-proxy.mintsight-proxy.workers.dev/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "src/bg/main.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*",
+        "https://pro.x.com/*"
+      ],
+      "js": [
+        "src/content/xhook.js",
+        "src/content/wallet.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*",
+        "https://pro.x.com/*"
+      ],
+      "js": [
+        "src/content/channel.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*",
+        "https://pro.x.com/*"
+      ],
+      "js": [
+        "src/shared/defaults.js",
+        "src/shared/referrals.js",
+        "src/content/format.js",
+        "src/content/styles.js",
+        "src/content/content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://mintsight.fun/sign*",
+        "https://www.mintsight.fun/sign*"
+      ],
+      "js": [
+        "src/content/wallet.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://mintsight.fun/sign*",
+        "https://www.mintsight.fun/sign*"
+      ],
+      "js": [
+        "src/content/channel.js",
+        "src/content/signer.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://app.mintsight.fun/*"
+      ],
+      "js": [
+        "src/shared/defaults.js",
+        "src/shared/appsync.js",
+        "src/content/appbridge.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "fonts/*.woff2",
+        "icons/launchpads/*.svg"
+      ],
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*",
+        "https://pro.x.com/*"
+      ],
+      "use_dynamic_url": true
+    }
+  ],
+  "action": {
+    "default_title": "Mintsight",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png"
+    }
+  },
+  "options_page": "src/options/options.html",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "side_panel": {
+    "default_path": "src/popup/popup.html"
+  }
+}

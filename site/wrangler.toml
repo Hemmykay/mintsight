@@ -1,0 +1,18 @@
+# mintsight.fun: the static website (public/), served by Cloudflare Workers.
+# Deploy: npx wrangler deploy (from this folder).
+name = "mintsight-site"
+compatibility_date = "2026-11-01"
+
+# Also served at mintsight-site.<account>.workers.dev.
+workers_dev = true
+
+# mintsight.fun and www.mintsight.fun (the domain is on Cloudflare, in this account).
+# Top-level keys must come before any [table] below, or TOML files them under it.
+routes = [
+  { pattern = "mintsight.fun", custom_domain = true },
+  { pattern = "www.mintsight.fun", custom_domain = true },
+]
+
+[assets]
+directory = "./public"
+not_found_handling = "404-page"

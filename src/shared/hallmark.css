@@ -1,0 +1,80 @@
+/* Mint: the look of Mintsight's card, shared by the toolbar menu and the settings page.
+   (The file keeps its old name so the pages' links don't change.) */
+@font-face { font-family: "Mintsight Gabarito"; src: url("../../fonts/gabarito.woff2") format("woff2"); font-weight: 500 800; }
+@font-face { font-family: "Mintsight Figtree"; src: url("../../fonts/figtree.woff2") format("woff2"); font-weight: 400 700; }
+@font-face { font-family: "Mintsight Mono"; src: url("../../fonts/jetbrains-mono.woff2") format("woff2"); font-weight: 400 600; }
+
+:root {
+  color-scheme: light;
+  --page: #F3F6F3; --card: #FFFFFF; --well: #F1F4F1; --line: #E2E8E3; --ink: #0D1410; --ink2: #3A4740; --muted: #6F7D75; --dot: #CBD5CE;
+  --green: #19C37D; --green-ink: #0A7A4C; --green-soft: #E2F8EC;
+  --amber: #F7A928; --amber-ink: #8F5A00; --amber-soft: #FFF1D2;
+  --red: #F04438; --red-ink: #B42318; --red-soft: #FEECEA;
+  --blue: #3B6CFF; --blue-ink: #2449C8; --blue-soft: #EAF0FF;
+  --btn: #0D1410; --btn-ink: #FFFFFF; --seg: #FFFFFF;
+  --shadow: 0 1px 2px rgba(13,20,16,.05), 0 20px 44px -16px rgba(13,20,16,.22), 0 0 0 1px rgba(13,20,16,.06);
+  --f-disp: "Mintsight Gabarito", Gabarito, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-text: "Mintsight Figtree", Figtree, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "Mintsight Mono", "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #070A08; --card: #111613; --well: #1A211C; --line: #27302A; --ink: #EEF4F0; --ink2: #BFCAC3; --muted: #84938A; --dot: #37423B;
+    --green: #3EE6A0; --green-ink: #7BF0BD; --green-soft: rgba(62,230,160,.14);
+    --amber: #FFBE4D; --amber-ink: #FFD083; --amber-soft: rgba(255,190,77,.14);
+    --red: #FF6B62; --red-ink: #FF9A93; --red-soft: rgba(255,107,98,.15);
+    --blue: #7C9CFF; --blue-ink: #A9BEFF; --blue-soft: rgba(124,156,255,.15);
+    --btn: #EEF4F0; --btn-ink: #0D1410; --seg: #2A332D;
+    --shadow: 0 0 0 1px #27302A, 0 20px 44px -16px rgba(0,0,0,.6);
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--card); color: var(--ink); font: 400 14px/19px var(--f-text); -webkit-font-smoothing: antialiased; }
+a { color: var(--ink); font-weight: 600; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.muted { color: var(--muted); }
+.mono { font-family: var(--f-mono); }
+.num { font-variant-numeric: tabular-nums; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+button:active:not(:disabled) { transform: translateY(1px); }
+
+/* the mark */
+.mark { display: block; flex: none; }
+
+/* pills */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 36px; padding: 0 16px; border: 0; border-radius: 18px;
+  background: var(--btn); color: var(--btn-ink); font: 600 13.5px/1 var(--f-disp); }
+.btn:hover { filter: brightness(1.08); text-decoration: none; }
+.btn.quiet { background: var(--well); color: var(--ink); }
+.btn:disabled { cursor: progress; opacity: .6; }
+.pill { display: inline-flex; align-items: center; height: 28px; padding: 0 11px; border: 0; border-radius: 14px; background: var(--card);
+  box-shadow: 0 1px 2px rgba(0,0,0,.10); font: 600 12px/1 var(--f-text); color: var(--ink); text-decoration: none; }
+.pill:hover { text-decoration: none; filter: brightness(.97); }
+.textbtn { background: none; border: 0; padding: 0; font: 600 12px/16px var(--f-text); color: var(--ink); }
+.textbtn:hover { text-decoration: underline; }
+
+/* the token coin: its logo, else its first letter */
+.coin { width: 30px; height: 30px; flex: none; border-radius: 50%; object-fit: cover; display: inline-flex;
+  background: url("../../icons/mark-placeholder.svg") center / cover no-repeat; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+
+/* on/off switch: mint when on */
+.switch { position: relative; width: 38px; height: 22px; flex: none; display: inline-block; cursor: pointer; }
+.switch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; z-index: 1; }
+.switch span { position: absolute; inset: 0; border-radius: 11px; background: var(--dot); transition: background .15s; }
+.switch span::after { content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF;
+  box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: transform .15s; }
+.switch input:checked + span { background: var(--green); }
+.switch input:checked + span::after { transform: translateX(16px); }
+.switch input:focus-visible + span { outline: 2px solid var(--green); outline-offset: 2px; }
+.switch input:disabled + span { opacity: .45; }
+
+/* segmented pills */
+.seg { display: inline-flex; padding: 3px; border-radius: 18px; background: var(--well); }
+.seg button { height: 30px; padding: 0 14px; border: 0; border-radius: 15px; background: transparent; color: var(--muted); font: 600 12.5px/1 var(--f-text); }
+.seg button[aria-pressed="true"] { background: var(--seg); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.10); }
+
+@media (prefers-reduced-motion: reduce) { .switch span, .switch span::after { transition: none; } }

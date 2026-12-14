@@ -1,0 +1,17 @@
+# app.mintsight.fun: Mintsight's web app (live Solana launches, trending and movers,
+# Mintsight's token report, Phantom trading), static files served by Cloudflare Workers.
+# Build first, then deploy (from this folder):
+#   node build.mjs && npx wrangler deploy
+# build.mjs copies public/ and the extension's own data code (src/bg, src/shared) into dist/.
+name = "mintsight-app"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+# Top-level keys must come before any [table] below.
+routes = [
+  { pattern = "app.mintsight.fun", custom_domain = true },
+]
+
+[assets]
+directory = "./dist"
+not_found_handling = "single-page-application"

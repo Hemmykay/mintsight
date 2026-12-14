@@ -1,0 +1,121 @@
+/* Toolbar menu, in Mint (shared look in ../shared/hallmark.css). */
+body { width: 340px; }
+body.panel { width: auto; min-width: 300px; }
+.iconbtn { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 15px; background: none; color: var(--muted); cursor: pointer; }
+.iconbtn[hidden] { display: none; }
+.iconbtn:hover { background: var(--well); color: var(--ink); }
+.iconbtn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+
+/* Wallet and positions */
+#walletBox { margin: 0 8px 8px; padding: 6px 0 8px; border-radius: 18px; background: var(--well); }
+#walletBox .h2row { padding: 2px 14px 4px; }
+.woff { display: flex; gap: 12px; align-items: center; padding: 0 8px 0 14px; }
+.woff p { margin: 0; flex: 1; font-size: 12.5px; line-height: 17px; color: var(--ink2); }
+.woff .btn, .wpick .btn { height: 30px; padding: 0 12px; font-size: 12.5px; }
+.wpick { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px; }
+.wpick img { width: 16px; height: 16px; border-radius: 4px; }
+.wmsg { margin: 6px 14px 0; font-size: 12px; line-height: 16px; color: var(--muted); }
+.wmsg.warn { color: var(--red-ink); }
+.wmsg .textbtn { font-size: 12px; text-decoration: underline; }
+.total { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 0 14px 4px; }
+.total b { font: 700 18px/22px var(--f-disp); color: var(--ink); font-variant-numeric: tabular-nums; }
+.total span { font-size: 11.5px; color: var(--muted); }
+#positions { list-style: none; margin: 0; padding: 0 4px; max-height: 232px; overflow-y: auto; }
+#positions li { display: flex; gap: 10px; align-items: center; height: 44px; padding: 0 10px; border-radius: 22px; }
+#positions li:hover { background: var(--card); }
+#positions .amt { font-size: 11.5px; line-height: 15px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#positions .val { text-align: right; flex: none; font-variant-numeric: tabular-nums; }
+#positions .val b { display: block; font: 600 13.5px/17px var(--f-text); color: var(--ink); }
+#positions .val span { font-size: 11.5px; line-height: 15px; color: var(--muted); }
+#positions .val .up { color: var(--green-ink); }
+#positions .val .down { color: var(--red-ink); }
+#positions li:hover .acts, #positions li:focus-within .acts { display: flex; }
+#positions li:has(.acts):hover .val, #positions li:has(.acts):focus-within .val { display: none; }
+.boffer { display: flex; gap: 14px; padding: 6px 14px 0; }
+.boffer .textbtn { font-size: 12px; color: var(--muted); }
+.bform { display: flex; flex-direction: column; gap: 7px; padding: 4px 14px 6px; }
+.bform p { margin: 0; font-size: 12px; line-height: 16px; color: var(--ink2); }
+.bform p.pwweak { color: var(--red-ink); }
+.bform .field { height: 34px; padding: 0 12px; border-radius: 17px; border: 0; background: var(--card); color: var(--ink); font: 400 13px/1 var(--f-text); box-shadow: inset 0 0 0 1px var(--line, rgba(0,0,0,.08)); }
+.brow { display: flex; gap: 12px; align-items: center; }
+.brow .btn { height: 30px; padding: 0 14px; font-size: 12.5px; }
+.btn.danger { background: var(--red); color: #fff; }
+.bbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 0 14px 6px; }
+.bbar .textbtn { font-size: 11.5px; color: var(--muted); }
+.bacts { display: inline-flex; gap: 10px; }
+.kout { display: flex; gap: 8px; align-items: flex-start; padding: 8px 10px; border-radius: 12px; background: var(--card); }
+.kout code { flex: 1; min-width: 0; font: 400 11px/15px var(--f-mono, monospace); color: var(--ink); word-break: break-all; user-select: all; }
+.pnote { margin: 4px 14px 0; font-size: 11px; line-height: 14px; color: var(--muted); }
+
+header { display: flex; gap: 10px; align-items: center; padding: 16px 16px 12px; }
+.title { flex: 1; min-width: 0; }
+h1 { margin: 0; font: 700 17px/21px var(--f-disp); letter-spacing: -0.02em; }
+#state { margin: 0; font-size: 12px; line-height: 16px; color: var(--muted); }
+
+.banner { display: flex; gap: 12px; align-items: center; margin: 0 8px 8px; padding: 10px 10px 10px 14px; border-radius: 18px; background: var(--amber-soft); }
+.banner p { margin: 0; flex: 1; font-size: 12.5px; line-height: 17px; color: var(--ink2); }
+.banner .btn { height: 30px; padding: 0 12px; font-size: 12.5px; }
+
+#recentBox { padding: 0 6px 8px; }
+.h2row { display: flex; justify-content: space-between; align-items: center; padding: 4px 10px; }
+h2 { margin: 0; font: 600 12px/16px var(--f-text); color: var(--muted); }
+.seg { display: inline-flex; gap: 2px; padding: 2px; border-radius: 14px; background: var(--well); }
+.seg button { height: 24px; padding: 0 10px; border: 0; border-radius: 12px; background: none; font: 600 12px/16px var(--f-text); color: var(--muted); cursor: pointer; }
+.seg button[aria-selected="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.lage { font-size: 11.5px; color: var(--muted); }
+#launches { list-style: none; margin: 0; padding: 0; max-height: 300px; overflow-y: auto; }
+#launches li { display: flex; gap: 10px; align-items: center; height: 48px; padding: 0 10px; border-radius: 24px; }
+#launches li:hover, #launches li:focus-within { background: var(--well); }
+#launches li:hover .curve, #launches li:focus-within .curve { display: none; }
+#launches li:hover .acts, #launches li:focus-within .acts { display: flex; }
+.curve { flex: none; width: 58px; text-align: right; font-size: 11.5px; line-height: 15px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.curve .bar { height: 4px; margin-top: 3px; border-radius: 2px; background: var(--well); overflow: hidden; }
+.curve .bar i { display: block; height: 100%; border-radius: 2px; background: var(--green); }
+.curve.done { color: var(--green-ink); }
+body.panel #launches { max-height: none; }
+#recent { list-style: none; margin: 0; padding: 0; max-height: 240px; overflow-y: auto; }
+#recent li { display: flex; gap: 10px; align-items: center; height: 48px; padding: 0 10px; border-radius: 24px; --ring: var(--card); }
+#recent li:hover, #recent li:focus-within { background: var(--well); --ring: var(--well); }
+.badge { position: relative; display: inline-flex; flex: none; }
+.badge .seal { position: absolute; right: -4px; bottom: -3px; border-radius: 50%; box-shadow: 0 0 0 2px var(--ring); }
+.who { flex: 1; min-width: 0; }
+.sym { font: 600 14.5px/18px var(--f-disp); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.verdict { font-size: 11.5px; line-height: 15px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ago { font-size: 12px; color: var(--muted); flex: none; }
+.acts { display: none; gap: 4px; flex: none; }
+#recent li:hover .acts, #recent li:focus-within .acts { display: flex; }
+#recent li:hover .ago, #recent li:focus-within .ago { display: none; }
+
+#empty { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 14px 24px 20px; }
+#empty b { margin-top: 10px; font: 600 16px/20px var(--f-disp); color: var(--ink); }
+#empty p { margin: 3px 0 0; font-size: 12.5px; line-height: 18px; color: var(--muted); }
+
+#toggles { margin: 0 8px; padding: 4px 0; border-radius: 18px; background: var(--well); }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 12px; height: 40px; padding: 0 14px; cursor: pointer; font-size: 13px; color: var(--ink); }
+body.off #toggles, body.off #recentBox { opacity: .45; }
+body.off #toggles { pointer-events: none; }
+
+footer { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px 14px; }
+footer .textbtn { display: inline-flex; gap: 6px; align-items: center; font-size: 12.5px; }
+.gear { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.attrib { font-size: 11.5px; color: var(--muted); }
+.attrib a { color: var(--muted); }
+
+/* Trade sheet (side panel) */
+#tradeSheet { margin: 0 8px 8px; padding: 8px 0 12px; border-radius: 18px; background: var(--well); }
+.tshead { display: flex; gap: 8px; align-items: center; padding: 0 10px 0 4px; }
+.tshead .coin { width: 32px; height: 32px; }
+.tsmode { margin: 10px 14px 0; }
+.tschips { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px 0; }
+.tschips button, .tschips input { flex: 1 1 0; min-width: 56px; height: 34px; border: 0; border-radius: 17px; background: var(--card); color: var(--ink); font: 600 13px/1 var(--f-text); cursor: pointer; box-shadow: inset 0 0 0 1px var(--line, rgba(0,0,0,.08)); }
+.tschips input { padding: 0 12px; font-weight: 400; cursor: text; text-align: center; }
+.tschips button[aria-pressed="true"] { background: var(--ink); color: var(--card); box-shadow: none; }
+.tsquote { display: flex; justify-content: space-between; gap: 8px; min-height: 16px; margin: 10px 14px 0; font-size: 12px; line-height: 16px; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.tsquote .warn { color: var(--red-ink); }
+.tsquote .muted { color: var(--muted); }
+.tsgo { display: block; width: calc(100% - 28px); height: 38px; margin: 10px 14px 0; font-size: 14px; }
+.tsgo:disabled { opacity: .55; cursor: default; }
+#tradeSheet .bform { padding: 10px 14px 0; }
+#tradeMsg.ok { color: var(--green-ink); }
+#tradeNote { margin-top: 8px; }
+body.trading #recentBox, body.trading #toggles { display: none; }

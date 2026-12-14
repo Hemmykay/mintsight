@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Mintsight</title>
+  <link rel="stylesheet" href="../shared/hallmark.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img class="mark" src="../../icons/mark-app-icon.svg" width="32" height="32" alt="">
+    <div class="title">
+      <h1>mintsight</h1>
+      <p id="state">On for x.com</p>
+    </div>
+    <button id="sidePanel" type="button" class="iconbtn" title="Open in the side panel" aria-label="Open in the side panel">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16"/></svg>
+    </button>
+    <label class="switch" title="Turn Mintsight on or off">
+      <input id="enabled" type="checkbox" role="switch" aria-label="Mintsight on">
+      <span aria-hidden="true"></span>
+    </label>
+  </header>
+
+  <div id="keyBanner" class="banner" hidden>
+    <p>Add your CoinGecko API key so Mintsight can check tokens.</p>
+    <button id="addKey" type="button" class="btn">Add key</button>
+  </div>
+
+  <section id="walletBox" aria-label="Wallet">
+    <div class="h2row">
+      <h2 id="walletTitle">Wallet</h2>
+      <button id="disconnect" type="button" class="textbtn" hidden>Disconnect</button>
+    </div>
+    <div id="walletOff" class="woff">
+      <p>Connect a wallet to see your positions and trade.</p>
+      <button id="connect" type="button" class="btn">Connect</button>
+    </div>
+    <div id="burnerOffer" class="boffer" hidden>
+      <button id="burnerNew" type="button" class="textbtn">Create a Mintsight wallet</button>
+      <button id="burnerUse" type="button" class="textbtn" hidden>Use your Mintsight wallet</button>
+    </div>
+
+    <!-- The Mintsight wallet: kept in this browser, locked with a password. -->
+    <form id="burnerCreate" class="bform" hidden>
+      <p>A wallet kept in this browser for quick trades on X, with no pop-up to approve. Keep only small amounts in it.</p>
+      <p>Your password locks its key on this computer. Mintsight can't recover it, so export the key and keep it somewhere safe.</p>
+      <input id="newPw" class="field" type="password" autocomplete="new-password" placeholder="Password (12 or more characters)" minlength="12" maxlength="200" required>
+      <p id="pwWeak" class="pwweak" role="status" hidden></p>
+      <input id="newPw2" class="field" type="password" autocomplete="new-password" placeholder="Same password again" minlength="12" maxlength="200" required>
+      <div class="brow"><button type="submit" class="btn">Create wallet</button><button id="burnerCancel" type="button" class="textbtn">Cancel</button></div>
+    </form>
+    <form id="burnerUnlock" class="bform" hidden>
+      <p>Your Mintsight wallet is locked.</p>
+      <input id="unlockPw" class="field" type="password" autocomplete="current-password" placeholder="Password" maxlength="200" required>
+      <div class="brow"><button type="submit" class="btn">Unlock</button></div>
+    </form>
+    <div id="walletPick" class="wpick" hidden></div>
+    <p id="walletMsg" class="wmsg" role="status" hidden></p>
+    <div id="walletOn" hidden>
+      <div class="total"><b id="total"></b><span id="addr"></span></div>
+      <div id="burnerBar" class="bbar" hidden>
+        <button id="depositCopy" type="button" class="textbtn" title="Send SOL to this address to fund the wallet">Copy address to deposit</button>
+        <span class="bacts">
+          <button id="burnerLock" type="button" class="textbtn">Lock</button>
+          <button id="burnerExportBtn" type="button" class="textbtn">Export key</button>
+          <button id="burnerRemoveBtn" type="button" class="textbtn">Remove</button>
+        </span>
+      </div>
+      <form id="burnerExport" class="bform" hidden>
+        <p>Anyone with this key can take everything in the wallet. Never share it or paste it into a website.</p>
+        <input id="exportPw" class="field" type="password" autocomplete="current-password" placeholder="Password" maxlength="200" required>
+        <div class="brow"><button type="submit" class="btn">Show key</button><button type="button" class="textbtn" data-close>Cancel</button></div>
+        <div id="exportOut" class="kout" hidden><code id="exportKey"></code><button id="exportCopy" type="button" class="textbtn">Copy</button></div>
+      </form>
+      <form id="burnerRemove" class="bform" hidden>
+        <p>This deletes the wallet's key from this browser. Anything still in it is lost unless you exported the key.</p>
+        <input id="removePw" class="field" type="password" autocomplete="current-password" placeholder="Password" maxlength="200" required>
+        <div class="brow"><button type="submit" class="btn danger">Remove wallet</button><button type="button" class="textbtn" data-close>Cancel</button></div>
+      </form>
+      <ul id="positions"></ul>
+      <p id="posNote" class="pnote" hidden>Gain is shown for tokens bought with Mintsight.</p>
+    </div>
+  </section>
+
+  <!-- Trade a token right here (side panel): Jupiter's route, signed by the connected wallet. -->
+  <section id="tradeSheet" aria-label="Trade" hidden>
+    <div class="tshead">
+      <button id="tradeBack" type="button" class="iconbtn" title="Back to the list" aria-label="Back to the list">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <span id="tradeCoin" class="coin"></span>
+      <div class="who"><div id="tradeSym" class="sym"></div><div id="tradeName" class="verdict"></div></div>
+      <button id="tradeCopy" type="button" class="pill">Copy</button>
+    </div>
+    <div class="seg tsmode" role="tablist" aria-label="Buy or sell">
+      <button id="tradeBuy" type="button" role="tab" aria-selected="true">Buy</button>
+      <button id="tradeSell" type="button" role="tab" aria-selected="false">Sell</button>
+    </div>
+    <div id="tradeChips" class="tschips"></div>
+    <p id="tradeQuote" class="tsquote" role="status"></p>
+    <form id="tradeUnlock" class="bform" hidden>
+      <p>Unlock your Mintsight wallet to trade.</p>
+      <input id="tradePw" class="field" type="password" autocomplete="current-password" placeholder="Password" maxlength="200" required>
+      <div class="brow"><button type="submit" class="btn">Unlock</button></div>
+    </form>
+    <button id="tradeGo" type="button" class="btn tsgo">Buy</button>
+    <p id="tradeMsg" class="wmsg" role="status" hidden></p>
+    <p id="tradeNote" class="pnote"></p>
+  </section>
+  <section id="recentBox">
+    <div class="h2row">
+      <div class="seg" role="tablist" aria-label="List">
+        <button id="tabRecent" type="button" role="tab" aria-selected="true">Recent</button>
+        <button id="tabLaunches" type="button" role="tab" aria-selected="false">Launches</button>
+      </div>
+      <button id="clearRecent" type="button" class="textbtn" hidden>Clear</button>
+      <span id="launchAge" class="lage" hidden></span>
+    </div>
+    <ul id="recent"></ul>
+    <ul id="launches" hidden></ul>
+    <p id="launchMsg" class="wmsg" role="status" hidden></p>
+    <div id="empty">
+      <img class="mark" src="../../icons/mark-on-light.svg" width="48" height="48" alt="">
+      <b>Nothing yet</b>
+      <p>Hover a $ticker or a token address on X. It will show up here.</p>
+    </div>
+  </section>
+
+  <section id="toggles" aria-label="On X">
+    <label class="row"><span>Highlight tokens</span><span class="switch"><input id="highlight" type="checkbox" role="switch"><span aria-hidden="true"></span></span></label>
+    <label class="row"><span>Show addresses as tokens</span><span class="switch"><input id="replaceAddresses" type="checkbox" role="switch"><span aria-hidden="true"></span></span></label>
+    <label class="row"><span>Use Mintsight's card</span><span class="switch"><input id="replaceXCard" type="checkbox" role="switch"><span aria-hidden="true"></span></span></label>
+  </section>
+
+  <footer>
+    <button id="openSettings" type="button" class="textbtn">
+      <svg class="gear" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      Settings
+    </button>
+    <span class="attrib">Data by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a> · <a href="https://mintsight.fun" target="_blank" rel="noopener">mintsight.fun</a> · <span id="version"></span></span>
+  </footer>
+
+  <script src="../shared/defaults.js"></script>
+  <script src="../shared/referrals.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

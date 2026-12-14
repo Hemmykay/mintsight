@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Mintsight settings</title>
+  <link rel="stylesheet" href="../shared/hallmark.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <header>
+      <button id="backToPanel" type="button" class="back" title="Back to Mintsight" aria-label="Back to Mintsight" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <img class="mark" src="../../icons/mark-app-icon.svg" width="44" height="44" alt="">
+      <div>
+        <h1>Settings</h1>
+        <p>Changes apply to open X tabs right away. <span id="saveStatus" class="status" role="status"></span></p>
+      </div>
+    </header>
+
+    <section>
+      <h2>On X</h2>
+      <div class="group">
+        <label class="srow"><span class="st"><b>Highlight Solana tokens</b><span>Mark $tickers in posts as original or copy.</span></span>
+          <span class="switch"><input id="highlight" type="checkbox" role="switch"><span aria-hidden="true"></span></span></label>
+        <label class="srow"><span class="st"><b>Show addresses as tokens</b><span>Long addresses become the token's logo and ticker.</span></span>
+          <span class="switch"><input id="replaceAddresses" type="checkbox" role="switch"><span aria-hidden="true"></span></span></label>
+        <label class="srow"><span class="st"><b>Use Mintsight's card</b><span>Instead of X's own card when you hover a $ticker.</span></span>
+          <span class="switch"><input id="replaceXCard" type="checkbox" role="switch"><span aria-hidden="true"></span></span></label>
+        <div class="srow"><span class="st"><b id="speedLabel">Card opens</b></span>
+          <div id="speed" class="seg" role="group" aria-labelledby="speedLabel">
+            <button type="button" data-ms="150">Fast</button><button type="button" data-ms="300">Normal</button><button type="button" data-ms="600">Slow</button>
+          </div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Buying</h2>
+      <div class="group">
+        <label class="srow"><span class="st"><b>Buy from the card</b><span>With Phantom, Solflare or Backpack. You approve every swap.</span></span>
+          <span class="switch"><input id="walletBuy" type="checkbox" role="switch"><span aria-hidden="true"></span></span></label>
+        <label class="srow"><span class="st"><b>Open the trade panel right away</b><span>Every post that names a Solana token shows Buy and Sell under it, without hovering. Close one and it stays closed.</span></span>
+          <span class="switch"><input id="openTrade" type="checkbox" role="switch"><span aria-hidden="true"></span></span></label>
+        <div class="srow"><span class="st"><b id="solAmtLabel">SOL amounts</b><span>For paying with SOL.</span></span>
+          <div class="amts" role="group" aria-labelledby="solAmtLabel" data-key="buyPresetsSol" data-max="10000"></div></div>
+        <div class="srow"><span class="st"><b id="usdAmtLabel">Dollar amounts</b><span>For paying with USDC or USDT.</span></span>
+          <div class="amts" role="group" aria-labelledby="usdAmtLabel" data-key="buyPresetsUsd" data-max="1000000" data-prefix="$"></div></div>
+        <div class="srow"><span class="st"><b id="sellAmtLabel">Sell amounts</b><span>Shares of what you hold. 100% shows as Max.</span></span>
+          <div class="amts" role="group" aria-labelledby="sellAmtLabel" data-key="sellPresetsPct" data-max="100" data-suffix="%"></div></div>
+        <div class="srow"><span class="st"><b id="slipLabel">Slippage</b><span id="slipHelp"></span></span>
+          <div class="feeset"><div id="slipMode" class="seg" role="group" aria-labelledby="slipLabel">
+            <button type="button" data-mode="auto">Auto</button><button type="button" data-mode="custom">Custom</button></div>
+            <span id="slipBox" class="unit" data-suffix="%" hidden><input id="slipPct" class="field amt" type="text" inputmode="decimal" maxlength="5" aria-label="Slippage, in percent"></span></div></div>
+        <div class="srow"><span class="st"><b id="tipLabel">Jito tip</b><span id="tipHelp"></span></span>
+          <div class="feeset"><div id="tipMode" class="seg" role="group" aria-labelledby="tipLabel">
+            <button type="button" data-mode="auto">Auto</button><button type="button" data-mode="custom">Custom</button></div>
+            <span id="tipBox" class="unit" data-suffix="SOL" hidden><input id="tipSol" class="field amt tip" type="text" inputmode="decimal" maxlength="11" aria-label="Jito tip, in SOL"></span></div></div>
+        <label class="srow"><span class="st"><b>Trade button opens</b></span>
+          <span class="select"><select id="tradeDefault"></select></span></label>
+        <div class="srow"><span class="st"><b id="alsoLabel">Also show</b><span>Mintsight earns a referral fee on some trades made through these links, which keeps it free.</span></span>
+          <div id="platforms" class="plats" role="group" aria-labelledby="alsoLabel"></div></div>
+      </div>
+    </section>
+
+    <section>
+      <details id="advanced">
+        <summary><span>Advanced</span><span class="sum">API key, RPC <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+        <div class="group">
+          <label class="srow"><span class="st"><b>CoinGecko API key</b><span>Optional. Mintsight works without one; your own key gives faster lookups. <a href="https://www.coingecko.com/en/api/pricing" target="_blank" rel="noopener">Get a key</a></span></span>
+            <input id="cgApiKey" class="field" type="password" autocomplete="off" spellcheck="false" placeholder="CG-…"></label>
+          <div class="srow"><span class="st"><b id="planLabel">Key plan</b><span>On Demo, safety details load only for the token you're looking at.</span></span>
+            <div id="plan" class="seg" role="group" aria-labelledby="planLabel">
+              <button type="button" data-plan="demo">Demo</button><button type="button" data-plan="pro">Paid</button>
+            </div></div>
+          <label class="srow"><span class="st"><b>Solana RPC</b><span>Optional. Leave it empty to use the default.</span></span>
+            <input id="rpcUrl" class="field" type="url" spellcheck="false" placeholder="https://…"></label>
+          <div class="srow"><span class="st"><span id="keyStatus" class="status" role="status">Check that CoinGecko and your RPC answer.</span></span>
+            <button id="testKey" type="button" class="btn">Test</button></div>
+        </div>
+      </details>
+    </section>
+
+    <footer>Data by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a>. Your key stays in your browser and is only sent to CoinGecko.
+      <a href="https://mintsight.fun" target="_blank" rel="noopener">mintsight.fun</a> · <a href="https://mintsight.fun/privacy" target="_blank" rel="noopener">Privacy</a></footer>
+  </main>
+  <script src="../shared/defaults.js"></script>
+  <script src="../shared/referrals.js"></script>
+  <script src="../shared/appsync.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

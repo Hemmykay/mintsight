@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F3F6F3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#070A08" media="(prefers-color-scheme: dark)">
+  <title>Mintsight · Live Solana launches, trending tokens and where they came from</title>
+  <meta name="description" content="New Solana launches as they happen, what's trending and moving, and Mintsight's report on any token: which one came first, where it launched, and its risks. Trade with your own wallet.">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="app.css">
+  <script src="shim.js"></script>
+  <script src="mintsight/shared/defaults.js"></script>
+  <script src="mintsight/shared/referrals.js"></script>
+  <script src="mintsight/shared/appsync.js"></script>
+  <script src="config.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/" aria-label="Mintsight app home"><img src="mark.svg" alt="" width="30" height="30">mintsight<span class="tag">app</span></a>
+    <form id="search" class="search" role="search" autocomplete="off">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Ticker or address, e.g. $WIF" aria-label="Search a Solana token by ticker or address" spellcheck="false">
+    </form>
+    <div class="right">
+      <span class="chain" title="Mintsight covers Solana"><i></i>Solana</span>
+      <a class="ghost" href="https://mintsight.fun" target="_blank" rel="noopener">Get the extension</a>
+      <div class="setbox">
+        <button id="setBtn" type="button" class="icon" aria-label="Trade settings" title="Trade settings" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button>
+        <div id="setMenu" class="menu" hidden></div>
+      </div>
+      <div class="walletbox">
+        <button id="walletBtn" type="button" class="primary">Connect wallet</button>
+        <div id="walletMenu" class="menu" hidden></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="intro" aria-labelledby="hIntro">
+    <h1 id="hIntro">Every Solana launch, live. <span>And which one came first.</span></h1>
+    <p>Pick a token to see where it launched, who holds it and what can go wrong. Then trade it from your own wallet.</p>
+  </section>
+
+  <div class="shell">
+    <section id="detail" class="detail" aria-live="polite"></section>
+
+    <main class="board" id="board">
+      <div class="railtabs" role="radiogroup" aria-label="Lists">
+        <input type="radio" name="rail" id="rl-launches" value="launches" checked><label for="rl-launches"><i class="live" aria-hidden="true"></i>New</label>
+        <input type="radio" name="rail" id="rl-trending" value="trending"><label for="rl-trending">Trending</label>
+        <input type="radio" name="rail" id="rl-movers" value="movers"><label for="rl-movers">Movers</label>
+      </div>
+
+      <section class="col" id="colLaunches" data-rail="launches" aria-labelledby="hLaunches">
+        <header>
+          <h2 id="hLaunches"><i class="live" aria-hidden="true"></i>New launches</h2>
+          <span id="launchRate" class="meta"></span>
+        </header>
+        <ol id="launches" class="rows"></ol>
+      </section>
+
+      <section class="col" id="colTrending" data-rail="trending" aria-labelledby="hTrending">
+        <header>
+          <h2 id="hTrending">Trending</h2>
+          <div class="seg" id="trendTabs" role="tablist" aria-label="Trending over">
+            <button type="button" data-v="5m">5m</button><button type="button" data-v="1h" aria-pressed="true">1h</button><button type="button" data-v="6h">6h</button><button type="button" data-v="24h">24h</button>
+          </div>
+        </header>
+        <ol id="trending" class="rows"></ol>
+      </section>
+
+      <section class="col" id="colMovers" data-rail="movers" aria-labelledby="hMovers">
+        <header>
+          <h2 id="hMovers">Movers <span class="meta">24h</span></h2>
+          <div class="seg" id="moverTabs" role="tablist" aria-label="Movers">
+            <button type="button" data-v="gainers" aria-pressed="true">Gainers</button><button type="button" data-v="losers">Losers</button><button type="button" data-v="volume">Volume</button>
+          </div>
+        </header>
+        <ol id="movers" class="rows"></ol>
+      </section>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <span>Data by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a>, risk data by <a href="https://rugcheck.xyz" target="_blank" rel="noopener">RugCheck</a>, swaps by <a href="https://jup.ag" target="_blank" rel="noopener">Jupiter</a>.</span>
+    <span>Not financial advice. Every trade is approved in your own wallet. <a href="https://mintsight.fun/privacy" target="_blank" rel="noopener">Privacy</a></span>
+  </footer>
+</body>
+</html>

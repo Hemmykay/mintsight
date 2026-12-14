@@ -1,0 +1,51 @@
+# Mintsight's data proxy (CoinGecko, Solana RPC, RugCheck). Deploy steps: README.md.
+name = "mintsight-proxy"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+
+# The extension calls api.mintsight.fun (and falls back to the workers.dev address,
+# which stays on).
+workers_dev = true
+routes = [{ pattern = "api.mintsight.fun", custom_domain = true }]
+
+[vars]
+# "pro" for paid CoinGecko plans (Analyst and up, and hackathon keys on the pro API),
+# "demo" for the free Demo plan.
+CG_PLAN = "pro"
+# Calls to CoinGecko a minute, kept under the plan's limit (Analyst: 500).
+UPSTREAM_PER_MIN = "400"
+# Calls a minute one install may make (cached answers don't count).
+PER_INSTALL_PER_MIN = "60"
+# Calls a minute from one network address, whatever install ids it sends (a household or
+# office shares one address, so this is higher than the per-install limit).
+PER_IP_PER_MIN = "240"
+
+# Solana RPC calls a minute, and RugCheck reports a minute (cached answers don't count).
+RPC_PER_MIN = "600"
+# Solana reads per install and per network, apart from the CoinGecko allowance above.
+PER_INSTALL_RPC_PER_MIN = "240"
+PER_IP_RPC_PER_MIN = "600"
+RUGCHECK_PER_MIN = "60"
+RDAP_PER_MIN = "20"        # domain-age lookups (RDAP registries ask for light use; answers are cached)
+# How RugCheck receives the key. "x-api-key" (X-API-KEY header) is what RugCheck's docs
+# give for keys made in the Flux dashboard (RugCheck → API Keys): fluxrpc.com/docs/rugcheck.
+# Also possible: "authorization" (the key itself in Authorization) or "bearer".
+RUGCHECK_AUTH = "x-api-key"
+
+# Remote settings (src/admin.js): only this wallet can change them, by signing in its
+# own wallet on the admin page. It's a public address, not a key.
+ADMIN_WALLET = "2iLgYWV2uQPo6xxN5uEZCyqpKX8Gw3StmPJKJDooUsCL"
+# Pages allowed to send a signed save (the admin page, and the local site preview).
+ADMIN_ORIGINS = "https://mintsight.fun,https://www.mintsight.fun,http://localhost:8766,http://127.0.0.1:8766"
+
+# Keys are secrets, never in this file. Set each one with wrangler (it asks for the value):
+#   npx wrangler secret put CG_API_KEY        CoinGecko API key
+#   npx wrangler secret put RPC_URL           full private RPC URL, key included (e.g. Helius)
+#   npx wrangler secret put RUGCHECK_API_KEY  optional: the report works without one
+
+# Remote settings storage (Workers KV, free plan). Create it once with
+#   npx wrangler kv namespace create CONFIG
+# and put the id it prints below, then deploy. Until then /v1/config serves the defaults.
+# [[kv_namespaces]]
+# binding = "CONFIG"
+# id = "<id from wrangler>"

@@ -1,0 +1,88 @@
+/* Settings page, in Mint (shared look in ../shared/hallmark.css). */
+body { background: var(--page); }
+main { max-width: 720px; margin: 0 auto; padding: 44px 24px 52px; }
+header { display: flex; gap: 14px; align-items: center; padding: 0 20px; }
+h1 { margin: 0; font: 700 28px/34px var(--f-disp); letter-spacing: -0.025em; }
+header p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+section { margin-top: 26px; }
+h2 { margin: 0; padding: 0 20px 8px; font: 600 15px/20px var(--f-disp); }
+.group { border-radius: 22px; background: var(--card); box-shadow: 0 0 0 1px var(--line); }
+.srow { display: flex; align-items: center; gap: 24px; padding: 15px 20px; border-top: 1px solid var(--line); cursor: default; }
+label.srow { cursor: pointer; }
+.srow:first-child { border-top: 0; }
+.st { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.st b { font-size: 14.5px; font-weight: 600; color: var(--ink); }
+.st > span { margin-top: 2px; font-size: 13px; line-height: 18px; color: var(--muted); }
+.st a { color: var(--ink); }
+
+.seg button { height: 30px; }
+.select { position: relative; display: inline-block; }
+.select::after { content: ""; position: absolute; right: 14px; top: 50%; width: 7px; height: 7px; margin-top: -5px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); pointer-events: none; }
+select { appearance: none; width: 150px; height: 36px; padding: 0 30px 0 14px; border: 0; border-radius: 18px; background: var(--well); color: var(--ink); font: 600 13.5px/1 var(--f-text); cursor: pointer; }
+.field { width: 300px; max-width: 46vw; height: 36px; padding: 0 14px; border: 0; border-radius: 18px; background: var(--well); color: var(--ink); font: 400 12.5px/1 var(--f-mono); }
+.field::placeholder { color: var(--muted); }
+.field:focus, select:focus { outline: 2px solid var(--green); outline-offset: 1px; }
+.field.bad { box-shadow: inset 0 0 0 1.5px var(--red); }
+
+.plats { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; max-width: 360px; }
+.plat { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 13px; border: 0; border-radius: 16px; background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line); color: var(--muted); font: 600 13px/1 var(--f-text); }
+.plat svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; display: none; }
+.plat[aria-pressed="true"] { background: var(--btn); color: var(--btn-ink); box-shadow: none; }
+.plat[aria-pressed="true"] svg { display: block; }
+.plat:disabled { cursor: default; opacity: .5; }
+
+details { border-radius: 22px; background: var(--card); box-shadow: 0 0 0 1px var(--line); }
+summary { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; list-style: none; cursor: pointer; border-radius: 22px; font: 600 15px/20px var(--f-disp); }
+summary::-webkit-details-marker { display: none; }
+.sum { display: inline-flex; gap: 6px; align-items: center; font: 400 13px/1 var(--f-text); color: var(--muted); }
+.sum svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; transition: transform .15s; }
+details[open] .sum svg { transform: rotate(180deg); }
+details .group { box-shadow: none; border-top: 1px solid var(--line); border-radius: 0 0 22px 22px; }
+details .srow:first-child { border-top: 0; }
+
+.status { font-size: 13px; color: var(--muted); }
+.status.ok { color: var(--green-ink); }
+.status.bad { color: var(--red-ink); }
+#saveStatus { margin-left: 4px; }
+
+footer { margin-top: 28px; padding: 0 20px; font-size: 12px; line-height: 17px; color: var(--muted); }
+footer a { color: var(--muted); }
+.srow.off .st { opacity: .5; }
+
+/* the amount buttons: three small fields */
+.amts { display: flex; gap: 6px; flex: none; }
+.field.amt { width: 64px; padding: 0 8px; text-align: center; }
+.unit { position: relative; display: inline-flex; }
+.unit[data-prefix="$"] .field.amt { padding-left: 16px; }
+.unit[data-suffix="%"] .field.amt { padding-right: 18px; }
+.unit::before, .unit::after { position: absolute; top: 50%; transform: translateY(-50%); color: var(--muted); font: 400 12.5px/1 var(--f-mono); pointer-events: none; }
+.unit::before { content: attr(data-prefix); left: 9px; }
+.unit::after { content: attr(data-suffix); right: 9px; }
+.unit[hidden] { display: none; }
+
+/* slippage and the Jito tip: Auto, or Custom with a field */
+.feeset { display: flex; align-items: center; gap: 8px; flex: none; }
+.unit[data-suffix="SOL"] .field.amt { width: 96px; padding-right: 34px; }
+
+/* Shown inside the side panel (options.html?in=panel): narrow, controls under their label. */
+.back { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 16px; background: none; color: var(--muted); cursor: pointer; }
+.back[hidden] { display: none; }
+.back:hover { background: var(--well); color: var(--ink); }
+.back svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+body.inpanel main { padding: 14px 8px 28px; }
+body.inpanel header { gap: 10px; padding: 0 8px; }
+body.inpanel header .mark { width: 32px; height: 32px; }
+body.inpanel h1 { font-size: 20px; line-height: 26px; }
+body.inpanel header p { font-size: 12px; }
+body.inpanel section { margin-top: 18px; }
+body.inpanel h2 { padding: 0 12px 6px; }
+body.inpanel .srow { flex-wrap: wrap; gap: 10px 16px; padding: 13px 14px; }
+body.inpanel .st { flex: 1 1 180px; }
+body.inpanel .st b { font-size: 13.5px; }
+body.inpanel .st > span { font-size: 12px; line-height: 16px; }
+body.inpanel .field:not(.amt) { width: 100%; max-width: none; }
+body.inpanel .plats { justify-content: flex-start; max-width: none; }
+body.inpanel summary { padding: 14px; }
+body.inpanel footer { padding: 0 12px; }

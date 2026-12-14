@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mintsight: know which Solana token is real, right on X</title>
+  <meta name="description" content="Hover any $cashtag or contract address on X to see which Solana token came first, which ones are copies, and what's risky. Then buy in one click.">
+  <link rel="canonical" href="https://mintsight.fun/">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <meta property="og:title" content="Mintsight: know which Solana token is real, right on X">
+  <meta property="og:description" content="Which token came first, which ones are copies, and what's risky. On every cashtag you hover.">
+  <meta property="og:url" content="https://mintsight.fun/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <link rel="preload" href="fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="wrap top">
+    <a class="brand" href="/"><img src="mark.svg" alt="">mintsight</a>
+    <nav><a href="#how">How it works</a><a href="#safety">Safety</a><a class="keep" href="/privacy">Privacy</a></nav>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <div>
+        <span class="kicker"><i></i>A Chrome extension for X</span>
+        <h1>Know which token is <em>real</em> before you buy.</h1>
+        <p class="lede">Every hot ticker on Solana gets copied within hours. Hover any $cashtag or contract address on X and Mintsight shows which token came first, which ones are copies, and what's risky about each.</p>
+        <div class="ctas">
+          <a class="btn primary" href="#get">Add to Chrome</a>
+          <a class="btn ghost" href="#how">See how it works</a>
+        </div>
+      </div>
+
+      <div class="demo" aria-label="What Mintsight shows when you hover $WIF on X">
+        <div class="post">
+          <div class="who">Degen Dan <span>@dan_apes · 2m</span></div>
+          <div>Loading up on <span class="chip"><b>W</b>$WIF</span> before the next leg.</div>
+        </div>
+        <div class="card">
+          <div class="head">
+            <div class="coin">W</div>
+            <div><div class="nm">dogwifhat</div><div class="tk">$WIF · Trending #4</div></div>
+            <div class="px">$1.30<small>▼ 3.6%</small></div>
+          </div>
+          <div class="verdict">
+            <svg class="seal" viewBox="0 0 100 100" aria-hidden="true"><path fill="var(--green)" d="M50.0 0.0L55.5 2.8L59.8 8.6L63.7 12.4L69.1 12.0L76.1 10.3L82.1 11.7L84.6 17.4L84.1 24.6L84.6 30.0L89.0 33.2L95.5 36.4L99.2 41.3L97.4 47.2L92.4 52.5L89.4 56.9L90.7 62.2L93.6 68.8L93.3 75.0L88.1 78.4L80.9 79.2L75.7 80.6L73.4 85.5L71.3 92.4L67.1 97.0L61.0 96.2L54.9 92.2L50.0 90.0L45.1 92.2L39.0 96.2L32.9 97.0L28.7 92.4L26.6 85.5L24.3 80.6L19.1 79.2L11.9 78.4L6.7 75.0L6.4 68.8L9.3 62.2L10.6 56.9L7.6 52.5L2.6 47.2L0.8 41.3L4.5 36.4L11.0 33.2L15.4 30.0L15.9 24.6L15.4 17.4L17.9 11.7L23.9 10.3L30.9 12.0L36.3 12.4L40.2 8.6L44.5 2.8Z"/><text x="50" y="58" text-anchor="middle" font-family="Gabarito, sans-serif" font-weight="800" font-size="26" fill="#073B25">1st</text></svg>
+            <div><h3>Original</h3><p>First of 8 tokens with this ticker, and the most liquid.</p></div>
+          </div>
+          <ul class="rows">
+            <li class="on"><span class="rk">1</span><span class="nm2">dogwifhat <span>· this one</span></span><span class="lq">$2.4M</span></li>
+            <li><span class="rk copy">#3</span><span class="nm2">dogwifhat <span>· Copy</span></span><img src="pump.svg" alt="pump.fun"><span class="lq">$1.3K</span></li>
+            <li><span class="rk copy">#5</span><span class="nm2">dogwifhat <span>· $W1F</span></span><img src="pump.svg" alt="pump.fun"><span class="lq">$2.5K</span></li>
+            <li><span class="rk">#6</span><span class="nm2">Cat Wif Hat <span>· Similar</span></span><img src="pump.svg" alt="pump.fun"><span class="lq">$1.3K</span></li>
+          </ul>
+          <div class="cardfoot">Data by CoinGecko API · Risks by RugCheck</div>
+        </div>
+      </div>
+    </div>
+
+    <section id="how">
+      <div class="wrap">
+        <h2>One hover, three answers.</h2>
+        <p class="sub">No new tab, no copying addresses into five sites. Mintsight reads the post you're already looking at.</p>
+        <div class="grid">
+          <div class="tile">
+            <span class="n">1</span>
+            <h3>Original or copy</h3>
+            <p>Every token with that ticker, in launch order. Same name and ticker after the first is a copy. A ticker dressed up to look like another, like $W1F or $STARKK, gets caught too.</p>
+            <div class="tags"><span class="tag g">Original</span><span class="tag a">Copy</span><span class="tag">Similar</span></div>
+          </div>
+          <div class="tile">
+            <span class="n">2</span>
+            <h3>What's risky</h3>
+            <p>Who can still mint or freeze, how much the top holders own, whether liquidity is locked, and RugCheck's findings, in plain words.</p>
+            <div class="tags"><span class="tag">Mint authority</span><span class="tag">Holders</span><span class="tag">Liquidity lock</span></div>
+          </div>
+          <div class="tile">
+            <span class="n">3</span>
+            <h3>Buy, if you still want to</h3>
+            <p>Pay with SOL or any token you hold. Jupiter finds the route and your wallet signs: Phantom, Solflare or Backpack, or a Mintsight wallet kept encrypted in your browser.</p>
+            <div class="tags"><span class="tag">Phantom</span><span class="tag">Solflare</span><span class="tag">Backpack</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="safety">
+      <div class="wrap">
+        <h2>Built so nothing on the page can turn it against you.</h2>
+        <div class="safe">
+          <div><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Your keys stay with you</b><p>Browser wallets approve every swap in their own window. The optional Mintsight wallet's key is encrypted and never leaves your computer.</p></span></div>
+          <div><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Every swap checked twice</b><p>Before your wallet sees it, and again before it's sent: your wallet, your amount, the exact transaction you approved.</p></span></div>
+          <div><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Sealed from other scripts</b><p>Mintsight's messages on X are encrypted, so other extensions or injected code can't read them, fake them or slip in a transaction.</p></span></div>
+          <div><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>No account, no tracking</b><p>Nothing to sign up for. No analytics. What Mintsight learns stays in your browser.</p></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="get" class="cta-band">
+      <div class="wrap">
+        <h2>Stop guessing which one is real.</h2>
+        <p class="sub" style="margin-inline:auto">Mintsight is coming to the Chrome Web Store. It works on x.com in Chrome, Brave, Arc and Edge.</p>
+        <div class="ctas"><span class="btn primary" aria-disabled="true">Coming soon to Chrome</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Data by <a href="https://www.coingecko.com/en/api" rel="noopener">CoinGecko API</a> · Risks by <a href="https://rugcheck.xyz" rel="noopener">RugCheck</a> · Swaps by <a href="https://jup.ag" rel="noopener">Jupiter</a></span>
+      <nav><a href="/privacy">Privacy</a><span>© 2026 Mintsight</span></nav>
+    </div>
+  </footer>
+</body>
+</html>

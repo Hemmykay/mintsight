@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- No script of its own: the Mintsight extension writes the status below (src/content/signer.js).
+       No CSP that blocks scripts: some wallets add their own script tag to the page. -->
+  <meta name="robots" content="noindex">
+  <title>Sign · Mintsight</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { min-height: 100vh; display: grid; place-items: center; }
+    .sign { max-width: 22em; padding: 28px 24px; text-align: center; }
+    .sign img { width: 44px; height: 44px; }
+    .sign h1 { font: 800 22px var(--f-disp); letter-spacing: -0.02em; margin: 12px 0 6px; }
+    .sign p { font-size: 15px; color: var(--ink2); margin: 0 0 10px; }
+    #status { font-weight: 600; color: var(--ink); }
+    #status[data-tone="warn"] { color: #C2410C; }
+    #status[data-tone="ok"] { color: #15803D; }
+    .sign .small { font-size: 13px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="sign">
+    <img src="mark.svg" alt="">
+    <h1>Mintsight signing window</h1>
+    <p id="status">Waiting for the Mintsight extension… If nothing happens, close this window and try again from the side panel.</p>
+    <p class="small">Wallets like Phantom only work on web pages, so Mintsight's side panel asks yours here. Every swap is shown and approved in your wallet's own window. This page never sees a key.</p>
+  </main>
+</body>
+</html>

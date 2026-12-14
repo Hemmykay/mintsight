@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy · Mintsight</title>
+  <meta name="description" content="What the Mintsight extension stores, what it sends and to whom.">
+  <link rel="canonical" href="https://mintsight.fun/privacy">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="wrap top">
+    <a class="brand" href="/"><img src="mark.svg" alt="">mintsight</a>
+    <nav><a class="keep" href="/">Home</a></nav>
+  </header>
+
+  <main class="wrap doc">
+    <h1>Privacy</h1>
+    <p class="date">Last updated 7 December 2026</p>
+
+    <p>Mintsight is a Chrome extension that explains Solana tokens mentioned in posts on X. It has no accounts, no analytics and no ads. This page lists everything it keeps and everything it sends.</p>
+
+    <h2>What stays in your browser</h2>
+    <ul>
+      <li>Your settings: switches, the card's delay, which trade buttons show, and, if you add them, your own CoinGecko key, Jupiter key and Solana RPC address.</li>
+      <li>The last tokens you looked at, shown in the toolbar menu.</li>
+      <li>The name and public address of the wallet you connected (for example "Phantom"), so it reconnects next time and the toolbar menu can show your positions. A public address can't sign or move anything. Disconnect clears both.</li>
+      <li>If you create a Mintsight wallet: its private key, encrypted with your password (PBKDF2 with 600,000 rounds, then AES-GCM), kept only in this browser's extension storage. The password itself is never stored. While the wallet is unlocked, its key is held in Chrome's session storage, which X's pages can't read, and is cleared when you lock it or Chrome closes. After 30 minutes without a trade it stops signing until you unlock it again. Remove deletes it.</li>
+      <li>The buys you make with Mintsight (token, amount, what you paid in dollars, time and transaction), to show your gain or loss on them. They stay on this computer.</li>
+      <li>Which token X itself linked to each cashtag you hovered, for a few hours.</li>
+      <li>A random install id, made once, used only to share the data proxy's allowance fairly (see below).</li>
+    </ul>
+    <p>Mintsight doesn't read your posts, messages, likes or who you follow. It reads only the cashtags and token addresses in posts on your screen.</p>
+
+    <h2>What it sends, and to whom</h2>
+    <ul>
+      <li><b>CoinGecko</b>, directly with your own key or through Mintsight's data proxy: the tickers and token addresses you hover, to find the tokens, their pools, prices and launch dates.</li>
+      <li><b>Mintsight's data proxy</b> (<code>api.mintsight.fun</code>, run on Cloudflare): the same token lookups, the install id, and, when you open the Trade tab or the toolbar menu with a wallet connected, your wallet's public address to read its balances. It also serves Mintsight's settings (which trade sites are offered, Mintsight's referral fee, and switches to turn a feature off), checked about every 10 minutes; that request carries nothing about you beyond the install id. The proxy caches answers for a few minutes and keeps no logs of its own. Cloudflare sees your IP address, as with any website.</li>
+      <li><b>A Solana RPC</b> (yours if you set one, otherwise through the proxy): token addresses, to check who can mint or freeze, and your wallet's public address for balances.</li>
+      <li><b>RugCheck</b>, through the proxy: the token address, for its risk report.</li>
+      <li><b>StonkFun</b>, only while the Launches list is open: a request for its newest launches. Nothing about you or your wallet is in it.</li>
+      <li><b>Jupiter</b>, only when you quote or buy: the tokens, the amount and your wallet's public address. Jupiter builds the swap and, once your wallet signs it, sends it to Solana.</li>
+      <li><b>Image hosts</b> such as CoinGecko, Arweave and IPFS gateways: requests for token logos.</li>
+    </ul>
+    <p>Each service handles what it receives under its own privacy policy.</p>
+
+    <h2>Your wallet and your keys</h2>
+    <p>With a browser wallet (Phantom, Solflare, Backpack), Mintsight never sees, asks for or stores its private keys or seed phrase. Every swap opens in your wallet's own window and only goes ahead if you approve it there. Mintsight checks that the swap is for your wallet and your amount before your wallet sees it, and that the signed transaction is the same one before it's sent.</p>
+    <p>The Mintsight wallet is optional: a new wallet made in your browser, for small amounts. Its key never leaves your computer: not to Mintsight's proxy, not to any server. It signs only a swap you clicked Buy or Sell for, after the same checks. Anyone who can use your unlocked browser can trade with it, so keep only what you'd keep in a spending wallet, and export its key from the toolbar menu to keep a backup. If you remove it or lose the password without a backup, its funds can't be recovered.</p>
+
+    <h2>The web app</h2>
+    <p>app.mintsight.fun shows the same token data on the web. It has no accounts and no analytics. In your browser it keeps the name of the wallet you connected (for example "Phantom"), so it reconnects next time, and a random id that Mintsight's proxy uses to share its allowance fairly. It reads the same services as the extension, through Mintsight's proxy, and Jupiter for swaps. Your wallet's public address is sent only to read its balances and to have Jupiter build a swap you asked for. Every swap is approved in your own wallet; the app never sees a key.</p>
+
+    <h2>Fees</h2>
+    <p>Swaps made in Mintsight (the card on X, the side panel and app.mintsight.fun) go through Jupiter and include a 0.5% Mintsight fee, paid to Mintsight's Jupiter referral account. It is already part of the price in the quote you see before you sign, and the trade box says so. Mintsight may change it within the range Jupiter allows (0.5% to 2.55%); any change will be listed here first.</p>
+    <p>The links to trade elsewhere carry Mintsight's referral: on Raydium, a 1% referral fee is added to swaps made from the link, shown on Raydium's own swap page before you confirm; on GMGN and Axiom, the link records Mintsight as the one who referred you, and those sites set their own fees. You can turn off any of these links in settings.</p>
+
+    <h2>Removing it</h2>
+    <p>Removing the extension from Chrome deletes everything it stored. Mintsight keeps nothing about you anywhere else.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about this page: <a href="mailto:privacy@mintsight.fun">privacy@mintsight.fun</a>.</p>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Data by <a href="https://www.coingecko.com/en/api" rel="noopener">CoinGecko API</a> · Risks by <a href="https://rugcheck.xyz" rel="noopener">RugCheck</a> · Swaps by <a href="https://jup.ag" rel="noopener">Jupiter</a></span>
+      <nav><a href="/">Home</a><span>© 2026 Mintsight</span></nav>
+    </div>
+  </footer>
+</body>
+</html>

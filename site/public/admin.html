@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mintsight admin</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+  <header class="wrap top">
+    <a class="brand" href="/"><img src="mark.svg" alt="">mintsight<span class="badge">Admin</span></a>
+    <div class="who" id="who">
+      <button class="pill-btn" id="connect" type="button">Connect wallet</button>
+    </div>
+  </header>
+
+  <main class="wrap page">
+    <div class="intro">
+      <h1>Settings</h1>
+      <p class="sub">What the extension offers everyone. Anyone can read this page. Only the Mintsight admin wallet can save.</p>
+      <p class="saved" id="saved" aria-live="polite">Loading…</p>
+    </div>
+
+    <div class="notice" id="notice" hidden></div>
+    <div class="notice warn" id="apiNote" hidden></div>
+
+    <form id="form" novalidate hidden>
+      <section class="group" aria-labelledby="h-ref">
+        <div class="ghead">
+          <h2 id="h-ref">Referrals</h2>
+          <p>Fees and codes added to trades made from Mintsight.</p>
+        </div>
+
+        <div class="row field" data-key="referrals.jupiterAccount">
+          <div class="label">
+            <label for="jupiterAccount">Jupiter referral account</label>
+            <p class="hint">The account that collects the fee. Leave empty for none.</p>
+          </div>
+          <div class="ctrl">
+            <input class="input mono" id="jupiterAccount" name="jupiterAccount" autocomplete="off" spellcheck="false" placeholder="Solana address">
+            <p class="was"></p><p class="err" role="alert"></p>
+          </div>
+        </div>
+
+        <div class="row field" data-key="referrals.jupiterFeeBps">
+          <div class="label">
+            <label for="feeOn">Jupiter fee</label>
+            <p class="hint">50 to 255 bps. Jupiter doesn't accept 1 to 49.</p>
+          </div>
+          <div class="ctrl">
+            <div class="fee">
+              <label class="switch"><input type="checkbox" id="feeOn" role="switch"><span></span><b class="sr">Charge a fee</b></label>
+              <div class="num"><input class="input" id="feeBps" name="jupiterFeeBps" type="number" inputmode="numeric" min="50" max="255" step="1"><span>bps</span></div>
+              <span class="feepct" id="feePct" aria-live="polite"></span>
+            </div>
+            <p class="was"></p><p class="err" role="alert"></p>
+          </div>
+        </div>
+
+        <div class="row field" data-key="referrals.gmgn">
+          <div class="label">
+            <label for="gmgn">GMGN referral code</label>
+            <p class="hint">Letters, numbers, _ and -, up to 32. Leave empty for none.</p>
+          </div>
+          <div class="ctrl">
+            <input class="input mono" id="gmgn" name="gmgn" autocomplete="off" spellcheck="false" maxlength="32" placeholder="Code">
+            <p class="was"></p><p class="err" role="alert"></p>
+          </div>
+        </div>
+
+        <div class="row field" data-key="referrals.raydium">
+          <div class="label">
+            <label for="raydium">Raydium referral wallet</label>
+            <p class="hint">Leave empty for none.</p>
+          </div>
+          <div class="ctrl">
+            <input class="input mono" id="raydium" name="raydium" autocomplete="off" spellcheck="false" placeholder="Solana address">
+            <p class="was"></p><p class="err" role="alert"></p>
+          </div>
+        </div>
+
+        <div class="row field" data-key="referrals.axiom">
+          <div class="label">
+            <label for="axiom">Axiom handle</label>
+            <p class="hint">Your Axiom referral handle, without @. Axiom pays on trades by people who sign up through the link. Leave empty to hide the Axiom button.</p>
+          </div>
+          <div class="ctrl">
+            <input class="input mono" id="axiom" name="axiom" autocomplete="off" spellcheck="false" maxlength="33" placeholder="Handle">
+            <p class="was"></p><p class="err" role="alert"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="group" aria-labelledby="h-plat">
+        <div class="ghead">
+          <h2 id="h-plat">Trade platforms</h2>
+          <p>Where people can buy and sell from the card.</p>
+        </div>
+        <p class="note" id="platNote" hidden></p>
+        <div id="platforms"></div>
+      </section>
+
+      <section class="group" aria-labelledby="h-feat">
+        <div class="ghead">
+          <h2 id="h-feat">Feature switches</h2>
+          <p>Turn a part of Mintsight off for everyone, straight away.</p>
+        </div>
+        <div id="features"></div>
+      </section>
+
+      <section class="group" aria-labelledby="h-wal">
+        <div class="ghead">
+          <h2 id="h-wal">Mintsight wallet</h2>
+          <p>Safety settings for the wallet kept in people's browsers.</p>
+        </div>
+        <div class="row field" data-key="wallet.clipboardSeconds">
+          <div class="label">
+            <label for="clipSecs">Clipboard wipe</label>
+            <p class="hint">After someone copies their exported key, Mintsight wipes the clipboard this many seconds later. 10 to 300.</p>
+          </div>
+          <div class="ctrl">
+            <div class="num"><input class="input" id="clipSecs" name="clipboardSeconds" type="number" inputmode="numeric" min="10" max="300" step="1"><span>seconds</span></div>
+            <p class="was"></p><p class="err" role="alert"></p>
+          </div>
+        </div>
+      </section>
+    </form>
+  </main>
+
+  <div class="bar" id="bar" hidden>
+    <div class="wrap barin">
+      <span id="count">No changes</span>
+      <div class="baract">
+        <button class="pill-btn ghost" id="discard" type="button">Discard</button>
+        <button class="pill-btn primary" id="save" type="button" disabled>Save</button>
+      </div>
+    </div>
+  </div>
+
+  <dialog id="review" aria-labelledby="rv-title">
+    <form method="dialog" class="rv">
+      <h2 id="rv-title">Save these changes?</h2>
+      <ul id="diff" class="diff"></ul>
+      <p class="rvapi">API: <code id="rvApi"></code></p>
+      <p class="rvnote">Your wallet will ask you to sign a message for this server. Signing is free: it doesn't send a transaction or move funds.</p>
+      <p class="err" id="rvErr" role="alert"></p>
+      <div class="rvact">
+        <button class="pill-btn ghost" value="cancel" id="rvCancel">Cancel</button>
+        <button class="pill-btn primary" id="rvSign" type="button">Sign and save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="picker" aria-labelledby="pk-title">
+    <form method="dialog" class="rv">
+      <h2 id="pk-title">Choose a wallet</h2>
+      <div id="wallets" class="wallets"></div>
+      <p class="rvnote" id="noWallets" hidden>No Solana wallet found in this browser. Install Phantom, Solflare or Backpack, then reload.</p>
+      <div class="rvact"><button class="pill-btn ghost" value="cancel">Cancel</button></div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
