@@ -1122,10 +1122,10 @@
     place(card);
   }
 
-  // "Data by CoinGecko API" wherever its data shows (the hackathon's rule), and RugCheck's
+  // "Powered by CoinGecko API" (CoinGecko's attribution guide) wherever its data shows (the hackathon's rule), and RugCheck's
   // credit when its risk data is on screen.
   function credit(c) {
-    return h("span", {}, "Data by ", link("https://www.coingecko.com/en/api", "CoinGecko API"),
+    return h("span", {}, "Powered by ", link("https://www.coingecko.com/en/api", "CoinGecko API"),
       c?.rug?.url ? [" · Risks by ", link(c.rug.url, "RugCheck")] : null);
   }
   // "Also on Jupiter · GMGN ↗": the other places to trade it.
@@ -1444,7 +1444,7 @@
     if (c.rug?.topHolder?.pct >= 10) s.push(`Biggest holder: ${c.rug.topHolder.pct.toFixed(0)}%.`);
     if (c.rug?.rugged) s.push("RugCheck marks it as rugged.");
     if (c.rug?.lpLockedPct != null) s.push(`Liquidity locked: ${c.rug.lpLockedPct.toFixed(0)}%.`);
-    s.push(c.rug ? "Data by CoinGecko API and RugCheck, via mintsight.fun" : "Data by CoinGecko API, via mintsight.fun");
+    s.push(c.rug ? "Powered by CoinGecko API, risk data by RugCheck, via mintsight.fun" : "Powered by CoinGecko API, via mintsight.fun");
     return s.join(" ");
   }
 

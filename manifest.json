@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Mintsight",
   "version": "0.1.0",
-  "description": "See which Solana token came first, who launched it and where, right from posts on X. Data by CoinGecko API.",
+  "description": "See which Solana token came first, who launched it and where, right from posts on X. Powered by CoinGecko API.",
   "homepage_url": "https://mintsight.fun",
   "minimum_chrome_version": "120",
   "permissions": [
